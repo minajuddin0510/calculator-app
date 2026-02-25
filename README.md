@@ -16,6 +16,9 @@
 - CSS
 - JavaScript
 
+## 📸 Screenshot
+![Calculator Screenshot](screenshot.png)
+
 ## 📂 How to Run
 1. Download files
 2. Open index.html in browser
