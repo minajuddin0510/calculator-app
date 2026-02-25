@@ -1,7 +1,7 @@
 # 🔥 Advanced Calculator Web App
 
 ## 🚀 Live Demo
-(Add link after deployment)
+https://minajuddin0510.github.io/calculator-app/
 
 ## ✨ Features
 - Basic & scientific calculator
