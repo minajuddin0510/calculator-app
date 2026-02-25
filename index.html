@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus Calculator</title>
+    <meta name="description"
+        content="A premium dark-themed advanced scientific calculator with history, themes, and keyboard support." />
+    <link rel="stylesheet" href="style.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Background orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="app-wrapper">
+        <!-- Header Controls -->
+        <div class="top-bar">
+            <span class="app-title">NEXUS</span>
+            <div class="top-controls">
+                <button class="icon-btn" id="soundToggle" title="Toggle Sound">
+                    <svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    </svg>
+                </button>
+                <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+                    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+                <button class="icon-btn" id="historyToggle" title="Toggle History">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="main-layout">
+            <!-- History Panel -->
+            <div class="history-panel" id="historyPanel">
+                <div class="history-header">
+                    <h3>History</h3>
+                    <button class="clear-history-btn" id="clearHistory">Clear All</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">No calculations yet</div>
+                </div>
+            </div>
+
+            <!-- Calculator -->
+            <div class="calculator" id="calculator">
+                <!-- Mode Toggle -->
+                <div class="mode-bar">
+                    <button class="mode-btn active" id="basicMode">Basic</button>
+                    <button class="mode-btn" id="sciMode">Scientific</button>
+                    <div class="deg-rad-wrap" id="degRadWrap" style="display:none">
+                        <button class="deg-btn active" id="degBtn">DEG</button>
+                        <button class="deg-btn" id="radBtn">RAD</button>
+                    </div>
+                </div>
+
+                <!-- Display -->
+                <div class="display-area">
+                    <div class="expression-display" id="expression">&nbsp;</div>
+                    <div class="result-display" id="result">0</div>
+                    <button class="copy-btn" id="copyBtn" title="Copy result">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" />
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                        <span id="copyText">Copy</span>
+                    </button>
+                </div>
+
+                <!-- Scientific Buttons -->
+                <div class="scientific-grid" id="scientificGrid" style="display:none">
+                    <button class="btn sci-btn" data-action="sin">sin</button>
+                    <button class="btn sci-btn" data-action="cos">cos</button>
+                    <button class="btn sci-btn" data-action="tan">tan</button>
+                    <button class="btn sci-btn" data-action="log">log</button>
+                    <button class="btn sci-btn" data-action="ln">ln</button>
+                    <button class="btn sci-btn" data-action="sqrt">√</button>
+                    <button class="btn sci-btn" data-action="pow">xʸ</button>
+                    <button class="btn sci-btn" data-action="pi">π</button>
+                    <button class="btn sci-btn" data-action="e">e</button>
+                    <button class="btn sci-btn" data-action="abs">|x|</button>
+                </div>
+
+                <!-- Basic Buttons -->
+                <div class="basic-grid">
+                    <!-- Row 1 -->
+                    <button class="btn func-btn" data-action="ac">AC</button>
+                    <button class="btn func-btn" data-action="bracket">( )</button>
+                    <button class="btn func-btn" data-action="percent">%</button>
+                    <button class="btn op-btn" data-action="/">÷</button>
+
+                    <!-- Row 2 -->
+                    <button class="btn num-btn" data-action="7">7</button>
+                    <button class="btn num-btn" data-action="8">8</button>
+                    <button class="btn num-btn" data-action="9">9</button>
+                    <button class="btn op-btn" data-action="*">×</button>
+
+                    <!-- Row 3 -->
+                    <button class="btn num-btn" data-action="4">4</button>
+                    <button class="btn num-btn" data-action="5">5</button>
+                    <button class="btn num-btn" data-action="6">6</button>
+                    <button class="btn op-btn" data-action="-">−</button>
+
+                    <!-- Row 4 -->
+                    <button class="btn num-btn" data-action="1">1</button>
+                    <button class="btn num-btn" data-action="2">2</button>
+                    <button class="btn num-btn" data-action="3">3</button>
+                    <button class="btn op-btn" data-action="+">+</button>
+
+                    <!-- Row 5 -->
+                    <button class="btn num-btn zero-btn" data-action="0">0</button>
+                    <button class="btn num-btn" data-action=".">.</button>
+                    <button class="btn func-btn" data-action="backspace">⌫</button>
+                    <button class="btn eq-btn" data-action="=">=</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
